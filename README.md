@@ -40,7 +40,78 @@ A Windows batch workflow for checking and updating Display Driver Uninstaller (D
 
 ## Configuration
 
-Open the batch file in Notepad to edit the values in the **GLOBAL CONFIGURATION** section:
+### 1. Set the DDU executable path
+
+Open `NVIDIA_DDU_Safe_Mode_Auto.bat` in Notepad (right-click the file → **Edit**). At the top, find the **GLOBAL CONFIGURATION** section:
+
+```bat
+set "DDU_EXE=C:\Program Files\Display Driver Uninstaller\Display Driver Uninstaller.exe"
+```
+
+Change only the path between the equals sign and the final quote. Keep the surrounding `set "` and `"` syntax, and do not put extra quotation marks around the path.
+
+**Example A — DDU installed in the default Program Files folder:**
+
+```bat
+set "DDU_EXE=C:\Program Files\Display Driver Uninstaller\Display Driver Uninstaller.exe"
+```
+
+**Example B — DDU extracted to a folder on the D: drive:**
+
+```bat
+set "DDU_EXE=D:\Tools\DDU\Display Driver Uninstaller.exe"
+```
+
+**Example C — DDU extracted into your Downloads folder:**
+
+```bat
+set "DDU_EXE=%USERPROFILE%\Downloads\DDU\Display Driver Uninstaller.exe"
+```
+
+The path must point to the actual file named **Display Driver Uninstaller.exe**, not merely to the folder containing it.
+
+### 2. Find the correct path in File Explorer
+
+1. Open File Explorer and browse to the folder containing `Display Driver Uninstaller.exe`.
+2. Hold **Shift**, right-click `Display Driver Uninstaller.exe`, and select **Copy as path** (the wording may vary by Windows version).
+3. Paste the copied path into Notepad temporarily. Windows may include outer quotation marks.
+4. Copy the path text *inside* those quotation marks into the `DDU_EXE` setting.
+
+For example, if Copy as path gives:
+
+```text
+"D:\Apps\Display Driver Uninstaller\Display Driver Uninstaller.exe"
+```
+
+Set the batch file line to:
+
+```bat
+set "DDU_EXE=D:\Apps\Display Driver Uninstaller\Display Driver Uninstaller.exe"
+```
+
+Save the batch file after editing.
+
+### 3. Understand the saved path
+
+When the script finds or asks you for a DDU location, it saves that exact executable path here:
+
+```text
+%ProgramData%\DDU_AutoSafeMode_DDUPath.txt
+```
+
+A saved path takes priority over the default `DDU_EXE` value on later runs. The script reloads this saved path after the Safe Mode reboot so it launches the same DDU copy you selected.
+
+If you move DDU to a different folder and want to choose a new location, edit or delete the saved path file above. You can open it by pasting this into File Explorer's address bar:
+
+```text
+%ProgramData%\DDU_AutoSafeMode_DDUPath.txt
+```
+
+To reset the saved location, delete that text file, then run the batch file again. It will use the configured default path, search common folders, or prompt you to select the new path.
+
+### 4. Other configuration options
+
+You can also change these values in the same **GLOBAL CONFIGURATION** section:
 
 | Setting | Default | Purpose |
 |---|---|---|
