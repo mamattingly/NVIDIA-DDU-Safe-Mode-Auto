@@ -143,6 +143,10 @@ You can also change these values in the same **GLOBAL CONFIGURATION** section:
 - [Display Driver Uninstaller (Wagnardsoft)](https://www.wagnardsoft.com/software)
 - [NVIDIA App](https://www.nvidia.com/en-us/software/nvidia-app/)
 
+## Acknowledgments
+
+Special thanks to **Orlando Gonzales** for his contribution and support.
+
 ## Disclaimer
 
 This is an automation helper, provided as-is. It changes Windows boot configuration and schedules a restart. Review the batch file before running it, save your work, and ensure you have a way to recover Windows boot settings. Always obtain DDU and NVIDIA software from their official websites.
