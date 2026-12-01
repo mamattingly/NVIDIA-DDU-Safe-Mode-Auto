@@ -2,6 +2,20 @@
 
 A Windows batch workflow for checking and updating Display Driver Uninstaller (DDU), restarting into Safe Mode, running DDU, restoring normal Windows startup, and opening NVIDIA's official NVIDIA App download page.
 
+## Walkthrough
+
+The process follows these steps:
+
+1. **Run as Administrator** — launch `NVIDIA_DDU_Safe_Mode_Auto.bat` from File Explorer.
+2. **Check DDU version** — the script compares the installed version with the latest version listed by Wagnardsoft. If an update is needed, it opens the official download page and checks again every 15 seconds while you update DDU.
+3. **Prepare Safe Mode** — after the version check succeeds, the script configures the next startup and schedules its continuation.
+4. **Restart into Safe Mode** — Windows restarts and the script launches DDU.
+5. **Choose the cleanup option** — in DDU, select **Clean and do NOT restart** and allow the cleanup to finish.
+6. **Return to normal Windows** — close DDU when prompted; the script restores normal startup and restarts the PC.
+7. **Install the graphics driver** — after Windows returns to normal mode, the NVIDIA App download page opens so you can install/update your driver.
+
+> **Walkthrough visual:** The accompanying generated walkthrough is an illustrative recreation of these screens and stages, not a recording of a real Windows session. The script does not silently download DDU or automatically install the NVIDIA driver; those steps require your confirmation.
+
 ## What it does
 
 1. Requires an elevated (Administrator) Command Prompt.
