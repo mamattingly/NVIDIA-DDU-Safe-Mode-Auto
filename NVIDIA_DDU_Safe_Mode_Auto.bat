@@ -229,6 +229,13 @@ goto UPDATE_WAIT_LOOP
 
 :SAFE_MODE_PHASE
 REM ---- SAFE MODE: launch the verified DDU executable ----
+REM Reload the user-selected DDU path; environment variables do not survive reboot.
+if exist "%PATH_CONFIG%" (
+    set "SAVED_DDU_EXE="
+    set /p "SAVED_DDU_EXE="<"%PATH_CONFIG%"
+    if defined SAVED_DDU_EXE set "DDU_EXE=%SAVED_DDU_EXE%"
+)
+
 if not exist "%DDU_EXE%" (
     echo ERROR: DDU is not present at the saved path:
     echo "%DDU_EXE%"
